@@ -60,5 +60,12 @@ window.PIH_APPS = [
     description: 'Advised completion dates and 2-working-day snag visits.',
     colour: '#2E9E5B',
     url: 'https://script.google.com/macros/s/AKfycbwo-nIibF6tUuRSlBfP_zK23Yij5XztGPxZraomsjYSS0dLC64-BlArQvd7HGlc_ope/exec'
+  },
+  {
+    id: 'van-tools',
+    name: 'Van Power Tools',
+    description: 'List the power tools, batteries and chargers in your van.',
+    colour: '#7b4fc9',
+    url: 'https://script.google.com/macros/s/AKfycbzulRXYIKtQyyEsDEUuMX1TZZmHdfeGn9FcXE8cwZ3puFECrLzcpEvohkWUbjuEX-M/exec'
   }
 ];
