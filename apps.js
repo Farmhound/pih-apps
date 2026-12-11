@@ -67,5 +67,12 @@ window.PIH_APPS = [
     description: 'List the power tools, batteries and chargers in your van.',
     colour: '#7b4fc9',
     url: 'https://script.google.com/macros/s/AKfycbzulRXYIKtQyyEsDEUuMX1TZZmHdfeGn9FcXE8cwZ3puFECrLzcpEvohkWUbjuEX-M/exec'
+   },
+  {
+    id: 'van-tools-dashboard',
+    name: 'Van Power Tools Dashboard',
+    description: 'All vans, tools, batteries and chargers by division.',
+    colour: '#1b2a4a',
+    url: 'https://script.google.com/macros/s/AKfycbzulRXYIKtQyyEsDEUuMX1TZZmHdfeGn9FcXE8cwZ3puFECrLzcpEvohkWUbjuEX-M/exec?page=dashboard&key=PIH-TOOLS'
   }
 ];
