@@ -1,28 +1,14 @@
-// PIH Apps service worker — caches the app shell so it opens instantly and can
-// be installed as an app. The Apps Script pages themselves always load live.
-const CACHE = 'pih-apps-v1';
-const SHELL = ['./', './index.html', './apps.js', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
-
-self.addEventListener('install', function(e) {
-  e.waitUntil(caches.open(CACHE).then(function(c) { return c.addAll(SHELL); }));
-  self.skipWaiting();
-});
-self.addEventListener('activate', function(e) {
-  e.waitUntil(caches.keys().then(function(keys) {
-    return Promise.all(keys.filter(function(k) { return k !== CACHE; }).map(function(k) { return caches.delete(k); }));
-  }));
+// Van Tools service worker: caches the small app shell so it installs as an app.
+// The form itself always loads live from Google.
+const CACHE = 'van-tools-v1';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))));
   self.clients.claim();
 });
-// Network first (so edits to apps.js show up), fall back to cache when offline.
-self.addEventListener('fetch', function(e) {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(e.request).then(function(res) {
-      const copy = res.clone();
-      caches.open(CACHE).then(function(c) { c.put(e.request, copy); });
-      return res;
-    }).catch(function() { return caches.match(e.request, { ignoreSearch: true }); })
-  );
+self.addEventListener('fetch', e => {
+  if (new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
+    .catch(() => caches.match(e.request)));
 });
